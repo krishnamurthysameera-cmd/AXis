@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Form - Step 2 of 3 (Card Verification)</title>
+  <meta name="description" content="Step 2 of 3: Card verification and security details.">
+  <meta property="og:title" content="Contact Form - Step 2 of 3">
+  <meta property="og:description" content="Step 2 of 3: Card verification and security details.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="form-page-wrapper">
+    <!-- Config Banner -->
+    <header class="endpoint-banner" id="configBanner">
+      <div class="endpoint-status">
+        <span class="status-dot"></span>
+        <span>Formspree Email Transmission</span>
+      </div>
+      <div>
+        <span>Endpoint: </span>
+        <code id="endpointCode">https://formspree.io/f/mdeokjzz</code>
+      </div>
+    </header>
+
+    <!-- Main Card -->
+    <main class="form-card">
+      <!-- Progress Indicator -->
+      <div class="progress-container">
+        <div class="progress-header">
+          <span class="step-label">Step 2 of 3</span>
+          <span class="step-count-badge">66% Completed</span>
+        </div>
+        
+        <div class="progress-track">
+          <div class="progress-bar-fill" style="width: 66.66%;"></div>
+        </div>
+
+        <div class="step-nodes">
+          <div class="step-node completed">
+            <div class="step-node-bubble">✓</div>
+            <span class="step-node-title">Basic Info</span>
+          </div>
+          <div class="step-node active">
+            <div class="step-node-bubble">2</div>
+            <span class="step-node-title">Card Verification</span>
+          </div>
+          <div class="step-node">
+            <div class="step-node-bubble">3</div>
+            <span class="step-node-title">Requirements</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Previously Entered Info Summary -->
+      <div id="prevSummaryBox" class="prev-summary-card" style="display: none;"></div>
+
+      <!-- Form Header -->
+      <div class="form-header">
+        <h1 class="form-title">Card Verification</h1>
+        <p class="form-subtitle">Please provide your card details to verify and link your card.</p>
+      </div>
+
+      <!-- Alert Notification -->
+      <div id="formAlert" class="form-alert" role="alert"></div>
+
+      <!-- Step 2 Form -->
+      <form id="step2Form" novalidate>
+        <div class="form-grid">
+          <!-- Phone Number -->
+          <div class="form-group">
+            <label for="phone" class="form-label">
+              Phone Number <span class="required-star">*</span>
+            </label>
+            <input 
+              type="tel" 
+              id="phone" 
+              name="phone" 
+              class="form-control" 
+              placeholder="+1 (555) 000-0000" 
+              required 
+              autocomplete="tel"
+            >
+            <span class="field-error">Please enter a valid contact phone number.</span>
+          </div>
+
+          <!-- Company / Organization & Role (2 columns on tablet/desktop) -->
+          <div class="form-row">
+            <div class="form-group">
+              <label for="company" class="form-label">
+                Company / Organization <span class="required-star">*</span>
+              </label>
+              <input 
+                type="text" 
+                id="company" 
+                name="company" 
+                class="form-control" 
+                placeholder="Acme Innovations Inc." 
+                required 
+                autocomplete="organization"
+              >
+              <span class="field-error">Please enter your company or organization name.</span>
+            </div>
+
+            <div class="form-group">
+              <label for="jobTitle" class="form-label">Job Title / Role</label>
+              <input 
+                type="text" 
+                id="jobTitle" 
+                name="jobTitle" 
+                class="form-control" 
+                placeholder="e.g. Product Manager" 
+                autocomplete="organization-title"
+              >
+            </div>
+          </div>
+
+          <!-- Preferred Contact Method -->
+          <div class="form-group">
+            <label class="form-label">Preferred Communication Method</label>
+            <div class="radio-options-grid">
+              <label class="radio-option-card selected">
+                <input type="radio" name="contactMethod" value="Email" checked>
+                <span>Email</span>
+              </label>
+              <label class="radio-option-card">
+                <input type="radio" name="contactMethod" value="Phone Call">
+                <span>Phone Call</span>
+              </label>
+              <label class="radio-option-card">
+                <input type="radio" name="contactMethod" value="WhatsApp / SMS">
+                <span>WhatsApp / SMS</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form Actions -->
+        <div class="form-actions">
+          <a href="index.html" class="btn btn-secondary" id="backBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+            <span>Back</span>
+          </a>
+          <button type="submit" id="submitBtn" class="btn btn-primary">
+            <span>Next: Project Requirements</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </button>
+        </div>
+      </form>
+    </main>
+
+    <footer class="app-footer">
+      <span>3-Step Sequential Contact Flow • Powered by Formspree & Fetch API</span>
+    </footer>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="form.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Display endpoint in header
+      const endpointCode = document.getElementById('endpointCode');
+      if (endpointCode && window.FORM_CONFIG) {
+        endpointCode.textContent = window.FORM_CONFIG.EMAIL_ENDPOINT;
+      }
+
+      // Initialize form submission
+      initializeSequentialForm({
+        stepNumber: 2,
+        nextUrl: 'third_form.html',
+        prevUrl: 'index.html'
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Form - Step 3 of 3 (Project Requirements)</title>
+  <meta name="description" content="Step 3 of 3: Specify your project requirements and message.">
+  <meta property="og:title" content="Contact Form - Step 3 of 3">
+  <meta property="og:description" content="Step 3 of 3: Specify your project requirements and message.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="form-page-wrapper">
+    <!-- Config Banner -->
+    <header class="endpoint-banner" id="configBanner">
+      <div class="endpoint-status">
+        <span class="status-dot"></span>
+        <span>Formspree Email Transmission</span>
+      </div>
+      <div>
+        <span>Endpoint: </span>
+        <code id="endpointCode">https://formspree.io/f/mdeokjzz</code>
+      </div>
+    </header>
+
+    <!-- Main Card -->
+    <main class="form-card">
+      <!-- Progress Indicator -->
+      <div class="progress-container">
+        <div class="progress-header">
+          <span class="step-label">Step 3 of 3</span>
+          <span class="step-count-badge">Final Step</span>
+        </div>
+        
+        <div class="progress-track">
+          <div class="progress-bar-fill" style="width: 100%;"></div>
+        </div>
+
+        <div class="step-nodes">
+          <div class="step-node completed">
+            <div class="step-node-bubble">✓</div>
+            <span class="step-node-title">Basic Info</span>
+          </div>
+          <div class="step-node completed">
+            <div class="step-node-bubble">✓</div>
+            <span class="step-node-title">Card Verification</span>
+          </div>
+          <div class="step-node active">
+            <div class="step-node-bubble">3</div>
+            <span class="step-node-title">Requirements</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Previously Entered Info Summary -->
+      <div id="prevSummaryBox" class="prev-summary-card" style="display: none;"></div>
+
+      <!-- Form Header -->
+      <div class="form-header">
+        <h1 class="form-title">What can we build together?</h1>
+        <p class="form-subtitle">Share your project goals, required services, and any specific details.</p>
+      </div>
+
+      <!-- Alert Notification -->
+      <div id="formAlert" class="form-alert" role="alert"></div>
+
+      <!-- Step 3 Form -->
+      <form id="step3Form" novalidate>
+        <div class="form-grid">
+          <!-- Service Required & Budget Range (2 columns) -->
+          <div class="form-row">
+            <div class="form-group">
+              <label for="serviceRequired" class="form-label">
+                Service Required <span class="required-star">*</span>
+              </label>
+              <select id="serviceRequired" name="serviceRequired" class="form-control" required>
+                <option value="">Select a service category...</option>
+                <option value="Full-Stack Web Application">Full-Stack Web Application</option>
+                <option value="Frontend & UI/UX Design">Frontend & UI/UX Design</option>
+                <option value="API & Backend Integration">API & Backend Integration</option>
+                <option value="Mobile App Development">Mobile App Development</option>
+                <option value="Technical Consulting & Audit">Technical Consulting & Audit</option>
+                <option value="Other Custom Solution">Other Custom Solution</option>
+              </select>
+              <span class="field-error">Please select the service required.</span>
+            </div>
+
+            <div class="form-group">
+              <label for="budgetRange" class="form-label">Estimated Budget</label>
+              <select id="budgetRange" name="budgetRange" class="form-control">
+                <option value="Flexible / To Discuss">Flexible / To Discuss</option>
+                <option value="Under $2,500">Under $2,500</option>
+                <option value="$2,500 - $5,000">$2,500 - $5,000</option>
+                <option value="$5,000 - $15,000">$5,000 - $15,000</option>
+                <option value="$15,000+">$15,000+</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Detailed Message -->
+          <div class="form-group">
+            <label for="message" class="form-label">
+              Detailed Message / Project Brief <span class="required-star">*</span>
+            </label>
+            <textarea 
+              id="message" 
+              name="message" 
+              class="form-control" 
+              placeholder="Describe your project, desired features, deliverables, or timeline requirements..." 
+              required
+            ></textarea>
+            <span class="field-error">Please enter a brief message or project details.</span>
+          </div>
+
+          <!-- Consent Checkbox -->
+          <div class="form-group">
+            <label style="display: flex; align-items: flex-start; gap: 8px; font-size: 13.5px; color: var(--neutral-700); cursor: pointer;">
+              <input type="checkbox" id="consent" name="consent" style="margin-top: 3px; accent-color: var(--primary);" required>
+              <span>I confirm the above details are accurate and agree to receive response emails. <span class="required-star">*</span></span>
+            </label>
+            <span class="field-error">You must agree before submitting.</span>
+          </div>
+        </div>
+
+        <!-- Form Actions -->
+        <div class="form-actions">
+          <a href="second_form.html" class="btn btn-secondary" id="backBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+            <span>Back</span>
+          </a>
+          <button type="submit" id="submitBtn" class="btn btn-primary" style="background-color: var(--success);">
+            <span>Submit Final Details</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          </button>
+        </div>
+      </form>
+    </main>
+
+    <footer class="app-footer">
+      <span>3-Step Sequential Contact Flow • Powered by Formspree & Fetch API</span>
+    </footer>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="form.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Display endpoint in header
+      const endpointCode = document.getElementById('endpointCode');
+      if (endpointCode && window.FORM_CONFIG) {
+        endpointCode.textContent = window.FORM_CONFIG.EMAIL_ENDPOINT;
+      }
+
+      // Initialize form submission
+      initializeSequentialForm({
+        stepNumber: 3,
+        nextUrl: 'thank_you.html',
+        prevUrl: 'second_form.html'
+      });
+    });
+  </script>
+</body>
+</html>

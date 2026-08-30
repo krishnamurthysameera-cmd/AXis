@@ -1,0 +1,6 @@
+{
+  "name": "3-Step Contact Form",
+  "description": "A modern 3-step sequential contact form flow with automatic email notifications via Formspree API, progress indicators, and smooth page redirections.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

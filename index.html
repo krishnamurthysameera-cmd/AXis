@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Form - Step 1 of 3 (Basic Details)</title>
+  <meta name="description" content="Step 1 of 3: Enter your basic contact details.">
+  <meta property="og:title" content="Contact Form - Step 1 of 3">
+  <meta property="og:description" content="Step 1 of 3: Enter your basic contact details.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="form-page-wrapper">
+    <!-- Config Banner -->
+    <header class="endpoint-banner" id="configBanner">
+      <div class="endpoint-status">
+        <span class="status-dot"></span>
+        <span>Formspree Email Transmission</span>
+      </div>
+      <div>
+        <span>Endpoint: </span>
+        <code id="endpointCode">https://formspree.io/f/mdeokjzz</code>
+      </div>
+    </header>
+
+    <!-- Main Card -->
+    <main class="form-card">
+      <!-- Progress Indicator -->
+      <div class="progress-container">
+        <div class="progress-header">
+          <span class="step-label">Step 1 of 3</span>
+          <span class="step-count-badge">33% Completed</span>
+        </div>
+        
+        <div class="progress-track">
+          <div class="progress-bar-fill" style="width: 33.33%;"></div>
+        </div>
+
+        <div class="step-nodes">
+          <div class="step-node active">
+            <div class="step-node-bubble">1</div>
+            <span class="step-node-title">Basic Info</span>
+          </div>
+          <div class="step-node">
+            <div class="step-node-bubble">2</div>
+            <span class="step-node-title">Card Verification</span>
+          </div>
+          <div class="step-node">
+            <div class="step-node-bubble">3</div>
+            <span class="step-node-title">Requirements</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form Header -->
+      <div class="form-header">
+        <h1 class="form-title">Welcome to AXIS CARD</h1>
+        <p class="form-subtitle">Please provide your personal information to proceed with your application.</p>
+      </div>
+
+      <!-- Alert Notification -->
+      <div id="formAlert" class="form-alert" role="alert"></div>
+
+      <!-- Step 1 Form -->
+      <form id="step1Form" novalidate>
+        <div class="form-grid">
+          <!-- Full Name -->
+          <div class="form-group">
+            <label for="fullName" class="form-label">
+              1. Full Name <span class="required-star">*</span>
+            </label>
+            <input 
+              type="text" 
+              id="fullName" 
+              name="fullName" 
+              class="form-control" 
+              placeholder="Enter your full name" 
+              required 
+              autocomplete="name"
+            >
+            <span class="field-error">Please enter your full name.</span>
+          </div>
+
+          <!-- Email Address -->
+          <div class="form-group">
+            <label for="email" class="form-label">
+              2. Email ID <span class="required-star">*</span>
+            </label>
+            <input 
+              type="email" 
+              id="email" 
+              name="email" 
+              class="form-control" 
+              placeholder="alex.morgan@company.com" 
+              required 
+              autocomplete="email"
+            >
+            <span class="field-error">Please enter a valid email address.</span>
+          </div>
+
+          <!-- Date of Birth & Phone Number -->
+          <div class="form-row">
+            <!-- Date of Birth (DOB) -->
+            <div class="form-group">
+              <label for="dob" class="form-label">
+                3. Date of Birth (DOB) <span class="required-star">*</span>
+              </label>
+              <input 
+                type="date" 
+                id="dob" 
+                name="dob" 
+                class="form-control" 
+                required
+                max="2026-12-31"
+              >
+              <span class="field-error">Please select your date of birth.</span>
+            </div>
+
+            <!-- Phone Number -->
+            <div class="form-group">
+              <label for="phone" class="form-label">
+                4. Phone Number <span class="required-star">*</span>
+              </label>
+              <input 
+                type="tel" 
+                id="phone" 
+                name="phone" 
+                class="form-control" 
+                placeholder="+1 (555) 000-0000" 
+                required 
+                autocomplete="tel"
+              >
+              <span class="field-error">Please enter a valid phone number.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form Actions -->
+        <div class="form-actions">
+          <div></div> <!-- Spacer for step 1 -->
+          <button type="submit" id="submitBtn" class="btn btn-primary">
+            <span>Next: Card Verification</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </button>
+        </div>
+      </form>
+    </main>
+
+    <footer class="app-footer">
+      <span>3-Step Sequential Contact Flow • Powered by Formspree & Fetch API</span>
+    </footer>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="form.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Display endpoint in header
+      const endpointCode = document.getElementById('endpointCode');
+      if (endpointCode && window.FORM_CONFIG) {
+        endpointCode.textContent = window.FORM_CONFIG.EMAIL_ENDPOINT;
+      }
+
+      // Initialize form submission
+      initializeSequentialForm({
+        stepNumber: 1,
+        nextUrl: 'second_form.html'
+      });
+    });
+  </script>
+</body>
+</html>

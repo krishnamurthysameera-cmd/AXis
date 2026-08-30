@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thank You - Submission Confirmed</title>
+  <meta name="description" content="Your 3-step contact submission has been successfully transmitted.">
+  <meta property="og:title" content="Submission Received">
+  <meta property="og:description" content="Your 3-step contact submission has been successfully transmitted.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="form-page-wrapper">
+    <!-- Config Banner -->
+    <header class="endpoint-banner">
+      <div class="endpoint-status">
+        <span class="status-dot"></span>
+        <span>Submission Complete</span>
+      </div>
+      <div>
+        <span>Status: </span>
+        <code style="color: var(--success); font-weight: bold;">Delivered via Formspree API</code>
+      </div>
+    </header>
+
+    <!-- Success Card -->
+    <main class="form-card success-card">
+      <!-- Animated checkmark / icon -->
+      <div class="success-icon-wrapper">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+          <polyline points="22 4 12 14.01 9 11.01"></polyline>
+        </svg>
+      </div>
+
+      <h1 class="success-title">Thank you! Your message is on its way.</h1>
+      <p class="success-subtitle">
+        All 3 steps of your contact inquiry have been transmitted to our inbox. We will review your project details and get back to you promptly.
+      </p>
+
+      <!-- Complete Submission Summary -->
+      <div class="summary-table-box">
+        <div class="summary-table-heading">Submitted Inquiry Summary</div>
+        <div id="finalSummaryList">
+          <!-- Populated by JavaScript -->
+        </div>
+      </div>
+
+      <!-- Action -->
+      <div>
+        <button type="button" id="startOverBtn" class="btn btn-secondary" style="margin: 0 auto;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="1 4 1 10 7 10"></polyline>
+            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+          </svg>
+          <span>Submit Another Response</span>
+        </button>
+      </div>
+    </main>
+
+    <footer class="app-footer">
+      <span>3-Step Sequential Contact Flow • Powered by Formspree & Fetch API</span>
+    </footer>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="form.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      renderThankYouPage();
+    });
+  </script>
+</body>
+</html>
